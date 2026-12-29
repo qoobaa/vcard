@@ -2,7 +2,15 @@
 
 ## [Unreleased](https://github.com/qoobaa/vcard/tree/HEAD)
 
-[Full Changelog](https://github.com/qoobaa/vcard/compare/v0.3.0...HEAD)
+[Full Changelog](https://github.com/qoobaa/vcard/compare/v0.4.1...HEAD)
+
+## [v0.4.1](https://github.com/qoobaa/vcard/tree/v0.4.1) (2026-12-29)
+
+[Full Changelog](https://github.com/qoobaa/vcard/compare/v0.4.0...v0.4.1)
+
+**Security:**
+
+- Prevent `Attachment::Uri#to_io` and `#to_s` from executing commands or reading local files. Attachment URIs now only open `http://`, `https://`, and `ftp://` addresses that are not local filenames; other values raise `Vcard::UnsupportedError`. Thanks to F1Security Team HLML (@HLMLSAMDO) for reporting.
 
 ## [v0.3.0](https://github.com/qoobaa/vcard/tree/v0.3.0) (2020-11-20)
 
