@@ -76,7 +76,16 @@ module Vcard
 
       # Return an IO object from opening the URI.  See +open-uri+ for more
       # information.
+      #
+      # The URI comes from the vCard, and Kernel#open starts a command for a
+      # value beginning with "|" and reads local files. So only a value
+      # beginning with http://, https:// or ftp://, and which isn't the name of
+      # a local file, is passed on to it. UnsupportedError is raised for
+      # anything else. Use #uri to get the value itself.
       def to_io
+        unless @uri =~ %r{\A(?:https?|ftp)://}i && !local_file?(@uri)
+          raise ::Vcard::UnsupportedError, "Attachment URI cannot be opened: #{@uri.inspect}"
+        end
         open(@uri)
       end
 
@@ -89,6 +98,14 @@ module Vcard
         s = "<#{self.class.to_s}: #{uri.inspect}>"
         s << ", #{@format.inspect}" if @format
         s
+      end
+
+      private
+
+      def local_file?(path)
+        File.exist?(path)
+      rescue ArgumentError, SystemCallError
+        true
       end
     end
 
